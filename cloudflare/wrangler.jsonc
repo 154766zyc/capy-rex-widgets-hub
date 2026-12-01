@@ -1,0 +1,8 @@
+{
+  "name": "worker-wuhu-demo",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false
+}

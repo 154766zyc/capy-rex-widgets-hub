@@ -1,0 +1,31 @@
+services:
+  worker:
+    image: worker-deploy-guide:1.3.1-wuhu.1
+    build: .
+    init: true
+    user: "${WORKER_UID:-1000}:${WORKER_GID:-1000}"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1g
+    environment:
+      DATA_DIR: /data
+      WORKER_BIND_IP: 0.0.0.0
+      PORT: "8080"
+      WORKER_CODE_MAX_BYTES: "${WORKER_CODE_MAX_BYTES:-67108864}"
+      WORKER_ADMIN_BODY_MAX_BYTES: "${WORKER_ADMIN_BODY_MAX_BYTES:-134217728}"
+    ports:
+      - "${WORKER_PUBLISH_IP:-127.0.0.1}:${WORKER_PORT:-18602}:8080"
+    volumes:
+      - type: bind
+        source: ./data
+        target: /data
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://'+(process.env.WORKER_BIND_IP==='0.0.0.0'?'127.0.0.1':process.env.WORKER_BIND_IP)+':'+process.env.PORT+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      start_period: 10s
+      retries: 3

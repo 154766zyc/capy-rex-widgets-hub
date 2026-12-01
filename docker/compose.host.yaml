@@ -1,0 +1,7 @@
+services:
+  worker:
+    network_mode: host
+    ports: !reset []
+    environment:
+      WORKER_BIND_IP: "${WORKER_PUBLISH_IP:?Set WORKER_PUBLISH_IP to the NAS LAN address in .env}"
+      PORT: "${WORKER_PORT:-18602}"
