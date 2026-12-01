@@ -1,3 +1,4 @@
+![Banner](./assets/banner.jpg)
 # Capy/Rex Widgets Hub
 
 一个围绕 Capy 与 Rex 模块管理、部署和开发协作整理的项目仓库，包含 Docker/NAS 部署版、Cloudflare Workers 部署版，以及两套可独立安装的 AI 技能包。
