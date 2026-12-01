@@ -1,5 +1,0 @@
-.env
-.dev.vars
-.wrangler/
-data/
-node_modules/
